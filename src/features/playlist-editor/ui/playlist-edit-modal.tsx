@@ -156,7 +156,7 @@ export const PlaylistEditModal = ({ playlist, stations, fallbackStationId, onClo
                 <h3>Добавить трек</h3>
                 <span>через upload</span>
               </div>
-              <p className={styles.note}>Backend сейчас умеет добавлять трек в плейлист через загрузку файла. Добавление уже существующего library item в произвольный плейлист в API не найдено.</p>
+              <p className={styles.note}>Выберите трек и добавьте его в плейлист.</p>
               <label className={styles.fileButton}>
                 <Upload />
                 <span>{fileName || 'Выбрать аудиофайл'}</span>

@@ -26,8 +26,7 @@ export const DashboardPage = () => {
           <span>dashboard</span>
           <h1 className="page-title">Добро пожаловать в Oncast.</h1>
           <p className="page-subtitle">
-            Управляйте станциями, плейлистами, библиотекой и эфиром. Интерфейс показывает только то,
-            что разрешено текущими RBAC permissions.
+            Управляйте станциями, плейлистами, библиотекой и эфиром.
           </p>
         </div>
       </header>

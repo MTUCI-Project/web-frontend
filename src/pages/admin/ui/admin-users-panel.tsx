@@ -35,10 +35,10 @@ export const AdminUsersPanel = () => {
               {user.deletedAt ? 'deleted' : user.isBanned ? 'banned' : 'active'}
             </Badge>
             <div className={styles.actions}>
-              {canBan && !user.isBanned && <Button variant="ghost" icon={<UserX />} onClick={() => actions.ban.mutate(user.id)}>Ban</Button>}
-              {canBan && user.isBanned && <Button variant="ghost" icon={<UserCheck />} onClick={() => actions.unban.mutate(user.id)}>Unban</Button>}
-              {canManage && !user.deletedAt && <Button variant="danger" icon={<Trash2 />} onClick={() => actions.delete.mutate(user.id)}>Delete</Button>}
-              {canManage && user.deletedAt && <Button variant="secondary" icon={<RotateCcw />} onClick={() => actions.restore.mutate(user.id)}>Restore</Button>}
+              {canBan && !user.isBanned && <Button variant="ghost" icon={<UserX />} onClick={() => actions.ban.mutate(user.id)}>Бан</Button>}
+              {canBan && user.isBanned && <Button variant="ghost" icon={<UserCheck />} onClick={() => actions.unban.mutate(user.id)}>Разбан</Button>}
+              {canManage && !user.deletedAt && <Button variant="danger" icon={<Trash2 />} onClick={() => actions.delete.mutate(user.id)}>Удалить</Button>}
+              {canManage && user.deletedAt && <Button variant="secondary" icon={<RotateCcw />} onClick={() => actions.restore.mutate(user.id)}>Вернуть</Button>}
             </div>
           </div>
         ))}

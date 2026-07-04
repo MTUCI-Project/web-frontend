@@ -63,7 +63,7 @@ const PlaylistPageCard = ({ entry, canManage, onEdit }: PlaylistPageCardProps) =
         </div>
         {canManage && (
           <div className={styles.actions}>
-            <Button variant="ghost" icon={<Pencil />} onClick={() => onEdit(entry)}>Редактировать</Button>
+            <Button variant="ghost" icon={<Pencil />} onClick={() => onEdit(entry)}>Изменить</Button>
             <Button variant="danger" icon={<Trash2 />} onClick={() => setIsConfirmOpen(true)} disabled={deletePlaylist.isPending}>Удалить</Button>
           </div>
         )}

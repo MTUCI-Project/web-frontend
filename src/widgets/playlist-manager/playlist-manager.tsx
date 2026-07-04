@@ -1,5 +1,5 @@
 import { CheckCircle2, ChevronDown, ChevronUp, Pencil, Plus, Trash2, Upload } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { hasPermission } from '@features/auth/lib/permissions';
 import { PlaylistEditModal } from '@features/playlist-editor/ui/playlist-edit-modal';
 import { useSessionStore } from '@features/auth/model/session.store';
@@ -29,13 +29,118 @@ interface PlaylistManagerProps {
   activePlaylistId?: string | null;
 }
 
+interface PlaylistCardProps {
+  stationId: string;
+  playlist: PlaylistDTO;
+  activePlaylistId?: string | null;
+  canManage: boolean;
+  canSetActive: boolean;
+  isSetActivePending: boolean;
+  onSetActive: (playlistId: string) => void;
+  onEdit: (playlist: PlaylistDTO) => void;
+  onUpload: (playlist: PlaylistDTO) => void;
+  onDelete: (playlist: PlaylistDTO) => void;
+}
+
 const getItemTitle = (item: PlaylistItemDTO) => resolveTrackDisplay(item);
+
 const move = (items: PlaylistItemDTO[], index: number, direction: -1 | 1) => {
   const next = [...items];
   const target = index + direction;
   if (target < 0 || target >= next.length) return next;
   [next[index], next[target]] = [next[target], next[index]];
   return next;
+};
+
+const PlaylistCard = ({
+  stationId,
+  playlist,
+  activePlaylistId,
+  canManage,
+  canSetActive,
+  isSetActivePending,
+  onSetActive,
+  onEdit,
+  onUpload,
+  onDelete
+}: PlaylistCardProps) => {
+  const reorder = useReorderPlaylistItemsMutation(stationId, playlist.id);
+
+  const reorderItems = (items: PlaylistItemDTO[], index: number, direction: -1 | 1) => {
+    reorder.mutate(move(items, index, direction).map((item) => item.id));
+  };
+
+  return (
+    <Card className={styles.playlist}>
+      <div className={styles.playlistHeader}>
+        <div className={styles.expandButton}>
+          <span>{playlist.name}</span>
+          <small>{playlist.description || 'Без описания'}</small>
+        </div>
+        {playlist.id === activePlaylistId && <Badge tone="success">active</Badge>}
+      </div>
+
+      <span className={styles.count}>{playlist.items?.length ?? 0} треков</span>
+
+      {(canManage || canSetActive) && (
+        <div className={styles.actions}>
+          {canSetActive && (
+            <Button
+              variant="secondary"
+              icon={<CheckCircle2 />}
+              disabled={isSetActivePending || playlist.id === activePlaylistId}
+              onClick={() => onSetActive(playlist.id)}
+            >
+              Active
+            </Button>
+          )}
+          {canManage && (
+            <>
+              <Button variant="ghost" icon={<Pencil />} onClick={() => onEdit(playlist)}>
+                Изменить
+              </Button>
+              <Button variant="ghost" icon={<Upload />} onClick={() => onUpload(playlist)}>
+                Загрузить
+              </Button>
+              <Button variant="danger" icon={<Trash2 />} onClick={() => onDelete(playlist)}>
+                Удалить
+              </Button>
+            </>
+          )}
+        </div>
+      )}
+
+      <div className={styles.items}>
+        {(playlist.items ?? []).length === 0 && <small>В плейлисте пока нет треков.</small>}
+        {playlist.items?.map((item, index, items) => {
+          const parsed = getItemTitle(item);
+          return (
+            <div key={item.id} className={styles.item}>
+              <span>{index + 1}</span>
+              <div>
+                <strong title={parsed.title}>{parsed.title}</strong>
+                <small>
+                  {parsed.artist}
+                  {parsed.year ? ` · ${parsed.year}` : ''}
+                </small>
+              </div>
+              <em>{formatDuration(item.durationMs)}</em>
+              {canManage && (
+                <div className={styles.itemActions}>
+                  <button disabled={index === 0 || reorder.isPending} onClick={() => reorderItems(items, index, -1)}>
+                    <ChevronUp />
+                  </button>
+                  <button disabled={index === items.length - 1 || reorder.isPending} onClick={() => reorderItems(items, index, 1)}>
+                    <ChevronDown />
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </Card>
+  );
 };
 
 export const PlaylistManager = ({ stationId, activePlaylistId }: PlaylistManagerProps) => {
@@ -50,16 +155,9 @@ export const PlaylistManager = ({ stationId, activePlaylistId }: PlaylistManager
   const [uploadTarget, setUploadTarget] = useState<PlaylistDTO | null>(null);
   const [editingPlaylist, setEditingPlaylist] = useState<PlaylistDTO | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PlaylistDTO | null>(null);
-  const [expandedId, setExpandedId] = useState<string | null>(activePlaylistId ?? null);
   const upload = useUploadTrackMutation(stationId, uploadTarget?.id ?? '');
-  const expandedPlaylist = useMemo(() => playlists.data?.find((playlist) => playlist.id === expandedId), [expandedId, playlists.data]);
-  const reorder = useReorderPlaylistItemsMutation(stationId, expandedPlaylist?.id ?? '');
 
   if (!canRead) return null;
-
-  const reorderItems = (items: PlaylistItemDTO[], index: number, direction: -1 | 1) => {
-    reorder.mutate(move(items, index, direction).map((item) => item.id));
-  };
 
   return (
     <section className={styles.section}>
@@ -83,9 +181,15 @@ export const PlaylistManager = ({ stationId, activePlaylistId }: PlaylistManager
               );
             }}
           >
-            <FieldShell label="Название плейлиста"><Input name="name" required placeholder="Morning rotation" /></FieldShell>
-            <FieldShell label="Описание"><Input name="description" placeholder="Необязательно" /></FieldShell>
-            <Button icon={<Plus />} disabled={createPlaylist.isPending}>Создать</Button>
+            <FieldShell label="Название плейлиста">
+              <Input name="name" required placeholder="Morning rotation" />
+            </FieldShell>
+            <FieldShell label="Описание">
+              <Input name="description" placeholder="Необязательно" />
+            </FieldShell>
+            <Button icon={<Plus />} disabled={createPlaylist.isPending}>
+              Создать
+            </Button>
           </form>
         </Card>
       )}
@@ -98,56 +202,19 @@ export const PlaylistManager = ({ stationId, activePlaylistId }: PlaylistManager
 
       <div className={styles.grid}>
         {playlists.data?.map((playlist) => (
-          <Card key={playlist.id} className={styles.playlist}>
-            <div className={styles.playlistHeader}>
-              <button className={styles.expandButton} onClick={() => setExpandedId((current) => (current === playlist.id ? null : playlist.id))}>
-                <span>{playlist.name}</span>
-                <small>{playlist.description || 'Без описания'}</small>
-              </button>
-              {playlist.id === activePlaylistId && <Badge tone="success">active</Badge>}
-            </div>
-            <span className={styles.count}>{playlist.items?.length ?? 0} треков</span>
-            {(canManage || canSetActive) && (
-              <div className={styles.actions}>
-                {canSetActive && (
-                  <Button variant="secondary" icon={<CheckCircle2 />} disabled={setActive.isPending || playlist.id === activePlaylistId} onClick={() => setActive.mutate({ playlistId: playlist.id, switchMode: 'immediate' })}>
-                    Active
-                  </Button>
-                )}
-                {canManage && (
-                  <>
-                    <Button variant="ghost" icon={<Pencil />} onClick={() => setEditingPlaylist(playlist)}>Edit</Button>
-                    <Button variant="ghost" icon={<Upload />} onClick={() => setUploadTarget(playlist)}>Upload</Button>
-                    <Button variant="danger" icon={<Trash2 />} onClick={() => setDeleteTarget(playlist)}>Del</Button>
-                  </>
-                )}
-              </div>
-            )}
-            {expandedId === playlist.id && (
-              <div className={styles.items}>
-                {(playlist.items ?? []).length === 0 && <small>В плейлисте пока нет треков.</small>}
-                {playlist.items?.map((item, index, items) => {
-                  const parsed = getItemTitle(item);
-                  return (
-                    <div key={item.id} className={styles.item}>
-                      <span>{index + 1}</span>
-                      <div>
-                        <strong title={parsed.title}>{parsed.title}</strong>
-                        <small>{parsed.artist}{parsed.year ? ` · ${parsed.year}` : ''}</small>
-                      </div>
-                      <em>{formatDuration(item.durationMs)}</em>
-                      {canManage && (
-                        <div className={styles.itemActions}>
-                          <button disabled={index === 0 || reorder.isPending} onClick={() => reorderItems(items, index, -1)}><ChevronUp /></button>
-                          <button disabled={index === items.length - 1 || reorder.isPending} onClick={() => reorderItems(items, index, 1)}><ChevronDown /></button>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </Card>
+          <PlaylistCard
+            key={playlist.id}
+            stationId={stationId}
+            playlist={playlist}
+            activePlaylistId={activePlaylistId}
+            canManage={canManage}
+            canSetActive={canSetActive}
+            isSetActivePending={setActive.isPending}
+            onSetActive={(playlistId) => setActive.mutate({ playlistId, switchMode: 'immediate' })}
+            onEdit={setEditingPlaylist}
+            onUpload={setUploadTarget}
+            onDelete={setDeleteTarget}
+          />
         ))}
       </div>
 
@@ -183,10 +250,18 @@ export const PlaylistManager = ({ stationId, activePlaylistId }: PlaylistManager
               );
             }}
           >
-            <FieldShell label={`Аудио для ${uploadTarget.name}`}><Input name="file" required type="file" accept="audio/*" /></FieldShell>
-            <FieldShell label="Название"><Input name="title" placeholder="Если пусто — попробуем распарсить имя файла" /></FieldShell>
-            <FieldShell label="Исполнитель"><Input name="artist" placeholder="Если пусто — попробуем распарсить имя файла" /></FieldShell>
-            <Button icon={<Upload />} disabled={upload.isPending}>Загрузить</Button>
+            <FieldShell label={`Аудио для ${uploadTarget.name}`}>
+              <Input name="file" required type="file" accept="audio/*" />
+            </FieldShell>
+            <FieldShell label="Название">
+              <Input name="title" placeholder="Если пусто — попробуем распарсить имя файла" />
+            </FieldShell>
+            <FieldShell label="Исполнитель">
+              <Input name="artist" placeholder="Если пусто — попробуем распарсить имя файла" />
+            </FieldShell>
+            <Button icon={<Upload />} disabled={upload.isPending}>
+              Загрузить
+            </Button>
           </form>
         </Card>
       )}

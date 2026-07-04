@@ -9,7 +9,7 @@ import { Logo } from '@shared/ui/logo/logo';
 import styles from './app-shell.module.scss';
 
 const links = [
-  { to: '/dashboard', label: 'Обзор', icon: Gauge, permissions: ['stations.read'] },
+  { to: '/', label: 'Обзор', icon: Gauge, permissions: ['stations.read'] },
   { to: '/stations', label: 'Станции', icon: Radio, permissions: ['stations.read'] },
   { to: '/playlists', label: 'Плейлисты', icon: ListMusic, permissions: ['stations.read', 'playlists.read'] },
   { to: '/library', label: 'Библиотека', icon: Library, permissions: ['library.read'] },

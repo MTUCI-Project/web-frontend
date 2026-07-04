@@ -83,11 +83,11 @@ export const LibraryTable = ({ stationId, compact, onAddNext }: LibraryTableProp
                   <span className={styles.meta}>{formatDuration(track.durationMs)}</span>
                   <span className={clsx(styles.meta, styles.sizeMeta)}>{formatBytes(track.sizeBytes)}</span>
                   <div className={styles.actions}>
-                    {onAddNext && <Button variant="ghost" icon={<Plus />} onClick={() => onAddNext(track.id)}>Next</Button>}
+                    {onAddNext && <Button variant="ghost" icon={<Plus />} onClick={() => onAddNext(track.id)}>Следующий</Button>}
                     {canManage && (
                       <>
-                        <Button variant="ghost" icon={<Pencil />} onClick={() => renameTrack(track)}>Edit</Button>
-                        <Button variant="danger" icon={<Trash2 />} onClick={() => deleteTrack.mutate(track.id)}>Del</Button>
+                        <Button variant="ghost" icon={<Pencil />} onClick={() => renameTrack(track)}>Изменить</Button>
+                        <Button variant="danger" icon={<Trash2 />} onClick={() => deleteTrack.mutate(track.id)}>Удалить</Button>
                       </>
                     )}
                   </div>

@@ -44,7 +44,7 @@ export const AdminStationsPanel = () => {
                 const name = window.prompt('Название станции', station.name);
                 if (name) actions.update.mutate({ stationId: station.id, payload: { name } });
               }}>Rename</Button>
-              <Button variant="danger" icon={<Trash2 />} onClick={() => actions.delete.mutate(station.id)}>Delete</Button>
+              <Button variant="danger" icon={<Trash2 />} onClick={() => actions.delete.mutate(station.id)}>Удалить</Button>
             </div>
           ) : <span className={styles.muted}>read-only</span>}
         </div>

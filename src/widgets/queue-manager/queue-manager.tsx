@@ -72,7 +72,7 @@ export const QueueManager = ({ stationId }: QueueManagerProps) => {
                   <div className={styles.rowActions}>
                     <button disabled={index === 0 || mutations.reorder.isPending} onClick={() => reorderItems(index, -1)} aria-label="Выше"><ChevronUp /></button>
                     <button disabled={index === items.length - 1 || mutations.reorder.isPending} onClick={() => reorderItems(index, 1)} aria-label="Ниже"><ChevronDown /></button>
-                    <Button variant="danger" icon={<Trash2 />} onClick={() => mutations.remove.mutate(item.id)}>Remove</Button>
+                    <Button variant="danger" icon={<Trash2 />} onClick={() => mutations.remove.mutate(item.id)}>Удалить</Button>
                   </div>
                 )}
               </div>
