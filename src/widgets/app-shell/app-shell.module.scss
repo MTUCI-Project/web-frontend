@@ -1,0 +1,174 @@
+.shell {
+  display: grid;
+  grid-template-columns: 284px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  height: 100vh;
+  padding: 22px;
+  border-right: 1px solid var(--border);
+  background: rgba(5, 7, 13, 0.96);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.brandLogo {
+  --logo-full-width: 156px;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-weight: 800;
+  transition:
+    background 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+  }
+
+  &:hover,
+  &.active {
+    color: var(--text);
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    color: var(--accent-muted);
+    border-color: var(--border-strong);
+    background: var(--accent-soft);
+  }
+}
+
+.profile {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.05);
+
+  strong,
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  small {
+    margin-top: 4px;
+    color: var(--muted);
+  }
+}
+
+.content {
+  min-width: 0;
+}
+
+.mobileTopbar,
+.mobileMenu,
+.scrim {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .shell {
+    display: block;
+    padding-top: 72px;
+  }
+
+  .mobileTopbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 35;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 10px;
+    align-items: center;
+    height: 64px;
+    padding: env(safe-area-inset-top) 14px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 7, 13, 0.98);
+
+    > svg {
+      justify-self: end;
+      width: 20px;
+      height: 20px;
+      color: var(--accent-muted);
+    }
+  }
+
+  .mobileBrand {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mobileLogo {
+    --logo-full-width: 126px;
+  }
+
+  .mobileMenu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    color: var(--accent-muted);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: min(88vw, 340px);
+    max-width: 100%;
+    height: 100dvh;
+    padding-top: max(22px, env(safe-area-inset-top));
+    transform: translateX(-105%);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .open {
+    transform: translateX(0);
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: block;
+    border: 0;
+    background: rgba(0, 0, 0, 0.56);
+  }
+}

@@ -1,0 +1,23 @@
+.selector {
+  margin: 28px 0;
+
+  label {
+    display: grid;
+    gap: 8px;
+    max-width: 420px;
+  }
+
+  span {
+    color: var(--muted);
+    font-weight: 800;
+  }
+
+  select {
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+}

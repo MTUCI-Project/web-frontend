@@ -1,0 +1,169 @@
+.section {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+}
+
+.search {
+  position: relative;
+  min-width: min(340px, 100%);
+}
+
+.searchIcon {
+  position: absolute;
+  right: 14px;
+  bottom: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.tableCard {
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.table {
+  display: grid;
+  min-width: 820px;
+}
+
+.rowHead,
+.row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.45fr) minmax(180px, 0.9fr) 112px 92px minmax(190px, auto);
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+  padding: 14px 18px;
+}
+
+.rowHead {
+  color: var(--muted-2);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.row {
+  border-top: 1px solid var(--border);
+}
+
+.titleCell,
+.contextCell {
+  min-width: 0;
+
+  strong,
+  small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    margin-top: 5px;
+    color: var(--muted);
+  }
+}
+
+.contextCell {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.meta {
+  color: var(--muted);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.compact .table {
+  min-width: 760px;
+}
+
+.compact .rowHead,
+.compact .row {
+  grid-template-columns: minmax(240px, 1.35fr) minmax(160px, 0.8fr) 108px 86px minmax(130px, auto);
+}
+
+@media (max-width: 1100px) {
+  .table {
+    min-width: 720px;
+  }
+
+  .rowHead,
+  .row {
+    grid-template-columns: minmax(260px, 1fr) minmax(180px, 0.8fr) 108px minmax(150px, auto);
+  }
+
+  .rowHead span:nth-child(4),
+  .row .meta:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .tableCard {
+    overflow: visible;
+  }
+
+  .table {
+    min-width: 0;
+  }
+
+  .header,
+  .row {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .rowHead {
+    display: none;
+  }
+
+  .row {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
+}

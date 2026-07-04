@@ -1,0 +1,19 @@
+.logo {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.icon {
+  width: var(--logo-icon-size, 44px);
+  height: var(--logo-icon-size, 44px);
+  border-radius: var(--logo-icon-radius, 14px);
+  box-shadow: 0 0 34px rgba(2, 225, 222, 0.16);
+}
+
+.full {
+  width: var(--logo-full-width, 148px);
+  height: auto;
+}

@@ -1,0 +1,27 @@
+.wrapper {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  min-height: 220px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.fullScreen {
+  min-height: 100vh;
+}
+
+.loader {
+  width: 46px;
+  height: 46px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

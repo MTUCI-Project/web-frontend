@@ -1,0 +1,56 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.brand {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandLogo {
+  --logo-full-width: 150px;
+}
+
+.card {
+  width: min(100%, 480px);
+  display: grid;
+  gap: 20px;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.07em;
+  }
+
+  p,
+  footer {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  footer a {
+    color: var(--accent-muted);
+    font-weight: 900;
+  }
+}
+
+.eyebrow {
+  color: var(--accent-muted);
+  font-size: 0.74rem;
+  font-weight: 950;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}

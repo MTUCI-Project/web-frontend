@@ -1,0 +1,226 @@
+.panel {
+  display: grid;
+  gap: 22px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+
+  h2 {
+    margin: 6px 0;
+    font-size: clamp(1.6rem, 4vw, 2.7rem);
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.eyebrow {
+  color: var(--accent-muted);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.4s var(--ease);
+  }
+}
+
+.meta,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.listenBox {
+  display: grid;
+  grid-template-columns: 56px 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.listenButton,
+.muteButton {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  background: var(--surface-3);
+  transition:
+    transform 0.14s var(--ease),
+    border-color 0.14s var(--ease),
+    background 0.14s var(--ease),
+    color 0.14s var(--ease);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+.listenButton {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  color: #001313;
+  background: var(--accent);
+
+  &[data-playing='true'] {
+    color: var(--accent-muted);
+    background: rgba(2, 225, 222, 0.1);
+  }
+}
+
+.muteButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  color: var(--accent-muted);
+}
+
+.volumeWrap {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+
+  span {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.volumeControl {
+  --volume-fill: 85%;
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 28px;
+
+  i {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: block;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  b {
+    display: block;
+    width: var(--volume-fill);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.12s var(--ease);
+  }
+
+  input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  input::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  input::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -5px;
+    appearance: none;
+    border: 2px solid var(--surface);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(2, 225, 222, 0.12);
+  }
+
+  input::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--surface);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(2, 225, 222, 0.12);
+  }
+}
+
+@media (max-width: 720px) {
+  .header,
+  .meta {
+    display: grid;
+  }
+
+  .listenBox {
+    grid-template-columns: 1fr;
+  }
+
+  .listenButton,
+  .muteButton {
+    width: 100%;
+  }
+}

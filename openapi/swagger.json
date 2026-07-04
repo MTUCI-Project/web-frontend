@@ -1,0 +1,6577 @@
+{
+	"openapi": "3.0.0",
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"ErrorEnvelopeDTO": {
+				"properties": {
+					"error": {
+						"properties": {
+							"requestId": {
+								"type": "string"
+							},
+							"details": {},
+							"message": {
+								"type": "string"
+							},
+							"code": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"code"
+						],
+						"type": "object"
+					}
+				},
+				"required": [
+					"error"
+				],
+				"type": "object"
+			},
+			"UserSelfDTO": {
+				"properties": {
+					"permissions": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"roles": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"isBanned": {
+						"type": "boolean"
+					},
+					"updatedAt": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"email": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"permissions",
+					"roles",
+					"isBanned",
+					"updatedAt",
+					"createdAt",
+					"displayName",
+					"email",
+					"id"
+				],
+				"type": "object"
+			},
+			"UserPublicDTO": {
+				"properties": {
+					"createdAt": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"createdAt",
+					"displayName",
+					"id"
+				],
+				"type": "object"
+			},
+			"StationDesiredStateDTO": {
+				"type": "string",
+				"enum": [
+					"idle",
+					"on_air",
+					"stopped"
+				]
+			},
+			"PublicStationDTO": {
+				"properties": {
+					"runtimeSnapshot": {},
+					"streamUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"desiredState": {
+						"$ref": "#/components/schemas/StationDesiredStateDTO"
+					},
+					"genre": {
+						"type": "string",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"slug": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"streamUrl",
+					"desiredState",
+					"genre",
+					"description",
+					"slug",
+					"name",
+					"id"
+				],
+				"type": "object"
+			},
+			"Record_string.any_": {
+				"properties": {},
+				"additionalProperties": {},
+				"type": "object",
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"CurrentTrackDTO": {
+				"properties": {
+					"metadata": {
+						"$ref": "#/components/schemas/Record_string.any_"
+					},
+					"progress": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"elapsedMs": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"durationMs": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"startedAt": {
+						"type": "string",
+						"nullable": true
+					},
+					"artist": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"itemId": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": [
+					"metadata",
+					"progress",
+					"elapsedMs",
+					"durationMs",
+					"startedAt",
+					"artist",
+					"title",
+					"itemId"
+				],
+				"type": "object"
+			},
+			"VisibleStationErrorDTO": {
+				"properties": {
+					"occurredAt": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"itemId": {
+						"type": "string",
+						"nullable": true
+					},
+					"message": {
+						"type": "string"
+					},
+					"code": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"message",
+					"code"
+				],
+				"type": "object"
+			},
+			"StationRuntimeDTO": {
+				"properties": {
+					"source": {
+						"type": "string",
+						"enum": [
+							"redis",
+							"snapshot",
+							"none"
+						]
+					},
+					"updatedAt": {
+						"type": "string",
+						"nullable": true
+					},
+					"lastEvent": {
+						"type": "string",
+						"nullable": true
+					},
+					"visibleError": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/VisibleStationErrorDTO"
+							}
+						],
+						"nullable": true
+					},
+					"queue": {
+						"items": {},
+						"type": "array"
+					},
+					"queueLength": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"previousTrack": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CurrentTrackDTO"
+							}
+						],
+						"nullable": true
+					},
+					"currentTrack": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CurrentTrackDTO"
+							}
+						],
+						"nullable": true
+					},
+					"streamUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"state": {
+						"type": "string",
+						"nullable": true
+					},
+					"desiredState": {
+						"$ref": "#/components/schemas/StationDesiredStateDTO"
+					},
+					"stationId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"source",
+					"updatedAt",
+					"lastEvent",
+					"visibleError",
+					"queue",
+					"queueLength",
+					"previousTrack",
+					"currentTrack",
+					"streamUrl",
+					"state",
+					"desiredState",
+					"stationId"
+				],
+				"type": "object"
+			},
+			"PlaybackModeDTO": {
+				"type": "string",
+				"enum": [
+					"sequential",
+					"shuffle"
+				]
+			},
+			"PlaylistSwitchModeDTO": {
+				"type": "string",
+				"enum": [
+					"after_current",
+					"immediate"
+				]
+			},
+			"PlaylistItemDTO": {
+				"properties": {
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"metadata": {},
+					"versionId": {
+						"type": "string",
+						"nullable": true
+					},
+					"objectKey": {
+						"type": "string"
+					},
+					"bucket": {
+						"type": "string"
+					},
+					"sizeBytes": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"mimeType": {
+						"type": "string",
+						"nullable": true
+					},
+					"durationMs": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"artist": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"position": {
+						"type": "number",
+						"format": "double"
+					},
+					"playlistId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"updatedAt",
+					"createdAt",
+					"versionId",
+					"objectKey",
+					"bucket",
+					"sizeBytes",
+					"mimeType",
+					"durationMs",
+					"artist",
+					"title",
+					"position",
+					"playlistId",
+					"id"
+				],
+				"type": "object"
+			},
+			"PlaylistDTO": {
+				"properties": {
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/PlaylistItemDTO"
+						},
+						"type": "array"
+					},
+					"deletedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"name": {
+						"type": "string"
+					},
+					"stationId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"deletedAt",
+					"updatedAt",
+					"createdAt",
+					"description",
+					"name",
+					"stationId",
+					"id"
+				],
+				"type": "object"
+			},
+			"StationDTO": {
+				"properties": {
+					"activePlaylist": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PlaylistDTO"
+							}
+						],
+						"nullable": true
+					},
+					"deletedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"lastEngineEventId": {
+						"type": "string",
+						"nullable": true
+					},
+					"runtimeSnapshot": {},
+					"shuffleCursor": {},
+					"queueRevision": {
+						"type": "number",
+						"format": "double"
+					},
+					"pendingSwitchMode": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PlaylistSwitchModeDTO"
+							}
+						],
+						"nullable": true
+					},
+					"pendingPlaylistId": {
+						"type": "string",
+						"nullable": true
+					},
+					"activePlaylistId": {
+						"type": "string",
+						"nullable": true
+					},
+					"announcementProfile": {},
+					"transitionDefaults": {},
+					"outputBitrateKbps": {
+						"type": "number",
+						"format": "double"
+					},
+					"playbackMode": {
+						"$ref": "#/components/schemas/PlaybackModeDTO"
+					},
+					"desiredState": {
+						"$ref": "#/components/schemas/StationDesiredStateDTO"
+					},
+					"streamUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"mount": {
+						"type": "string",
+						"nullable": true
+					},
+					"isPublic": {
+						"type": "boolean"
+					},
+					"timezone": {
+						"type": "string"
+					},
+					"genre": {
+						"type": "string",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"slug": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"ownerId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"deletedAt",
+					"updatedAt",
+					"createdAt",
+					"lastEngineEventId",
+					"queueRevision",
+					"pendingSwitchMode",
+					"pendingPlaylistId",
+					"activePlaylistId",
+					"outputBitrateKbps",
+					"playbackMode",
+					"desiredState",
+					"streamUrl",
+					"mount",
+					"isPublic",
+					"timezone",
+					"genre",
+					"description",
+					"slug",
+					"name",
+					"ownerId",
+					"id"
+				],
+				"type": "object"
+			},
+			"StationOutputDTO": {
+				"properties": {
+					"bitrateKbps": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"bitrateKbps"
+				],
+				"type": "object"
+			},
+			"TransitionTypeDTO": {
+				"type": "string",
+				"enum": [
+					"cut",
+					"fade",
+					"crossfade"
+				]
+			},
+			"TransitionDTO": {
+				"properties": {
+					"curve": {
+						"type": "string"
+					},
+					"durationMs": {
+						"type": "number",
+						"format": "double"
+					},
+					"type": {
+						"$ref": "#/components/schemas/TransitionTypeDTO"
+					}
+				},
+				"required": [
+					"durationMs",
+					"type"
+				],
+				"type": "object"
+			},
+			"BandProfileDTO": {
+				"properties": {
+					"gainDb": {
+						"type": "number",
+						"format": "double"
+					},
+					"enabled": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"gainDb",
+					"enabled"
+				],
+				"type": "object"
+			},
+			"AnnouncementProfileDTO": {
+				"properties": {
+					"limiterThresholdDb": {
+						"type": "number",
+						"format": "double"
+					},
+					"high": {
+						"$ref": "#/components/schemas/BandProfileDTO"
+					},
+					"mid": {
+						"$ref": "#/components/schemas/BandProfileDTO"
+					},
+					"low": {
+						"$ref": "#/components/schemas/BandProfileDTO"
+					},
+					"highCutHz": {
+						"type": "number",
+						"format": "double"
+					},
+					"lowCutHz": {
+						"type": "number",
+						"format": "double"
+					},
+					"releaseMs": {
+						"type": "number",
+						"format": "double"
+					},
+					"attackMs": {
+						"type": "number",
+						"format": "double"
+					},
+					"announcementGainDb": {
+						"type": "number",
+						"format": "double"
+					},
+					"musicGainDb": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"limiterThresholdDb",
+					"high",
+					"mid",
+					"low",
+					"highCutHz",
+					"lowCutHz",
+					"releaseMs",
+					"attackMs",
+					"announcementGainDb",
+					"musicGainDb"
+				],
+				"type": "object"
+			},
+			"CreateStationBodyDTO": {
+				"properties": {
+					"announcementProfile": {
+						"$ref": "#/components/schemas/AnnouncementProfileDTO"
+					},
+					"transitionDefaults": {
+						"$ref": "#/components/schemas/TransitionDTO"
+					},
+					"output": {
+						"$ref": "#/components/schemas/StationOutputDTO"
+					},
+					"playbackMode": {
+						"$ref": "#/components/schemas/PlaybackModeDTO"
+					},
+					"isPublic": {
+						"type": "boolean"
+					},
+					"timezone": {
+						"type": "string"
+					},
+					"genre": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"slug": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object"
+			},
+			"DailyScheduleSlotDTO": {
+				"properties": {
+					"playlist": {
+						"$ref": "#/components/schemas/PlaylistDTO"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"label": {
+						"type": "string",
+						"nullable": true
+					},
+					"startMinute": {
+						"type": "number",
+						"format": "double"
+					},
+					"playlistId": {
+						"type": "string"
+					},
+					"stationId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"updatedAt",
+					"createdAt",
+					"label",
+					"startMinute",
+					"playlistId",
+					"stationId",
+					"id"
+				],
+				"type": "object"
+			},
+			"StationDashboardDTO": {
+				"properties": {
+					"stats": {
+						"properties": {
+							"announcementsCount": {
+								"type": "number",
+								"format": "double"
+							},
+							"tracksCount": {
+								"type": "number",
+								"format": "double"
+							},
+							"playlistsCount": {
+								"type": "number",
+								"format": "double"
+							}
+						},
+						"required": [
+							"announcementsCount",
+							"tracksCount",
+							"playlistsCount"
+						],
+						"type": "object"
+					},
+					"dailySchedule": {
+						"items": {
+							"$ref": "#/components/schemas/DailyScheduleSlotDTO"
+						},
+						"type": "array"
+					},
+					"activePlaylist": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PlaylistDTO"
+							}
+						],
+						"nullable": true
+					},
+					"runtime": {
+						"$ref": "#/components/schemas/StationRuntimeDTO"
+					},
+					"station": {
+						"$ref": "#/components/schemas/StationDTO"
+					}
+				},
+				"required": [
+					"stats",
+					"dailySchedule",
+					"activePlaylist",
+					"runtime",
+					"station"
+				],
+				"type": "object"
+			},
+			"Partial_CreateStationBodyDTO_": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"slug": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"genre": {
+						"type": "string"
+					},
+					"timezone": {
+						"type": "string"
+					},
+					"isPublic": {
+						"type": "boolean"
+					},
+					"playbackMode": {
+						"$ref": "#/components/schemas/PlaybackModeDTO"
+					},
+					"output": {
+						"$ref": "#/components/schemas/StationOutputDTO"
+					},
+					"transitionDefaults": {
+						"$ref": "#/components/schemas/TransitionDTO"
+					},
+					"announcementProfile": {
+						"$ref": "#/components/schemas/AnnouncementProfileDTO"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"UpdateStationBodyDTO": {
+				"$ref": "#/components/schemas/Partial_CreateStationBodyDTO_"
+			},
+			"OkDTO": {
+				"properties": {
+					"status": {
+						"type": "string",
+						"enum": [
+							"ok"
+						],
+						"nullable": false
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"SetActivePlaylistBodyDTO": {
+				"properties": {
+					"switchMode": {
+						"$ref": "#/components/schemas/PlaylistSwitchModeDTO"
+					},
+					"playlistId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"switchMode",
+					"playlistId"
+				],
+				"type": "object"
+			},
+			"DailyScheduleSlotInputDTO": {
+				"properties": {
+					"label": {
+						"type": "string"
+					},
+					"startMinute": {
+						"type": "number",
+						"format": "double"
+					},
+					"playlistId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"startMinute",
+					"playlistId"
+				],
+				"type": "object"
+			},
+			"PutDailyScheduleBodyDTO": {
+				"properties": {
+					"slots": {
+						"items": {
+							"$ref": "#/components/schemas/DailyScheduleSlotInputDTO"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"slots"
+				],
+				"type": "object"
+			},
+			"CreatePlaylistBodyDTO": {
+				"properties": {
+					"description": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object"
+			},
+			"Partial_CreatePlaylistBodyDTO_": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"description": "Make all properties in T optional"
+			},
+			"UpdatePlaylistBodyDTO": {
+				"$ref": "#/components/schemas/Partial_CreatePlaylistBodyDTO_"
+			},
+			"ReorderPlaylistItemsBodyDTO": {
+				"properties": {
+					"itemIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"itemIds"
+				],
+				"type": "object"
+			},
+			"AnnouncementKindDTO": {
+				"type": "string",
+				"enum": [
+					"uploaded_audio",
+					"tts"
+				]
+			},
+			"AnnouncementStatusDTO": {
+				"type": "string",
+				"enum": [
+					"queued",
+					"generating",
+					"ready",
+					"failed",
+					"sent"
+				]
+			},
+			"AnnouncementJobDTO": {
+				"properties": {
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"sentAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"errorMessage": {
+						"type": "string",
+						"nullable": true
+					},
+					"errorCode": {
+						"type": "string",
+						"nullable": true
+					},
+					"durationMs": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"sizeBytes": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"mimeType": {
+						"type": "string",
+						"nullable": true
+					},
+					"versionId": {
+						"type": "string",
+						"nullable": true
+					},
+					"objectKey": {
+						"type": "string",
+						"nullable": true
+					},
+					"bucket": {
+						"type": "string",
+						"nullable": true
+					},
+					"language": {
+						"type": "string"
+					},
+					"voiceId": {
+						"type": "string",
+						"nullable": true
+					},
+					"text": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"autoplay": {
+						"type": "boolean"
+					},
+					"status": {
+						"$ref": "#/components/schemas/AnnouncementStatusDTO"
+					},
+					"kind": {
+						"$ref": "#/components/schemas/AnnouncementKindDTO"
+					},
+					"stationId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"updatedAt",
+					"createdAt",
+					"sentAt",
+					"errorMessage",
+					"errorCode",
+					"durationMs",
+					"sizeBytes",
+					"mimeType",
+					"versionId",
+					"objectKey",
+					"bucket",
+					"language",
+					"voiceId",
+					"text",
+					"title",
+					"autoplay",
+					"status",
+					"kind",
+					"stationId",
+					"id"
+				],
+				"type": "object"
+			},
+			"CreateTtsAnnouncementBodyDTO": {
+				"properties": {
+					"title": {
+						"type": "string"
+					},
+					"voiceId": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"voiceId",
+					"text"
+				],
+				"type": "object"
+			},
+			"QueueTrackDTO": {
+				"$ref": "#/components/schemas/PlaylistItemDTO"
+			},
+			"QueueDTO": {
+				"properties": {
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/QueueTrackDTO"
+						},
+						"type": "array"
+					},
+					"playlistId": {
+						"type": "string"
+					},
+					"stationId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"items",
+					"playlistId",
+					"stationId"
+				],
+				"type": "object"
+			},
+			"AddTrackNextBodyDTO": {
+				"properties": {
+					"trackId": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"trackId"
+				],
+				"type": "object"
+			},
+			"ShuffleQueueResultDTO": {
+				"properties": {
+					"itemIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"seed": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"ok"
+						],
+						"nullable": false
+					}
+				},
+				"required": [
+					"itemIds",
+					"seed",
+					"status"
+				],
+				"type": "object"
+			},
+			"LibraryTrackDTO": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/PlaylistItemDTO"
+					},
+					{
+						"properties": {
+							"playlistName": {
+								"type": "string"
+							},
+							"stationSlug": {
+								"type": "string"
+							},
+							"stationName": {
+								"type": "string"
+							},
+							"stationId": {
+								"type": "string"
+							}
+						},
+						"required": [
+							"playlistName",
+							"stationSlug",
+							"stationName",
+							"stationId"
+						],
+						"type": "object"
+					}
+				]
+			},
+			"LibraryTrackListDTO": {
+				"properties": {
+					"offset": {
+						"type": "number",
+						"format": "double"
+					},
+					"limit": {
+						"type": "number",
+						"format": "double"
+					},
+					"total": {
+						"type": "number",
+						"format": "double"
+					},
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/LibraryTrackDTO"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"offset",
+					"limit",
+					"total",
+					"items"
+				],
+				"type": "object"
+			},
+			"UpdateTrackBodyDTO": {
+				"properties": {
+					"metadata": {
+						"$ref": "#/components/schemas/Record_string.any_"
+					},
+					"artist": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"HealthDTO": {
+				"properties": {
+					"uptimeSec": {
+						"type": "number",
+						"format": "double"
+					},
+					"timestamp": {
+						"type": "string"
+					},
+					"env": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"ok"
+						],
+						"nullable": false
+					}
+				},
+				"required": [
+					"uptimeSec",
+					"timestamp",
+					"env",
+					"status"
+				],
+				"type": "object"
+			},
+			"StoragePingDTO": {
+				"properties": {
+					"exists": {
+						"type": "boolean"
+					},
+					"bucket": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"ok"
+						],
+						"nullable": false
+					}
+				},
+				"required": [
+					"exists",
+					"bucket",
+					"status"
+				],
+				"type": "object"
+			},
+			"AuthResponseDTO": {
+				"properties": {
+					"refreshToken": {
+						"type": "string"
+					},
+					"accessToken": {
+						"type": "string"
+					},
+					"user": {
+						"$ref": "#/components/schemas/UserSelfDTO"
+					}
+				},
+				"required": [
+					"user"
+				],
+				"type": "object"
+			},
+			"RegisterBodyDTO": {
+				"properties": {
+					"password": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"password",
+					"email"
+				],
+				"type": "object"
+			},
+			"LoginBodyDTO": {
+				"properties": {
+					"password": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"password",
+					"email"
+				],
+				"type": "object"
+			},
+			"RefreshBodyDTO": {
+				"properties": {
+					"refreshToken": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"LogoutBodyDTO": {
+				"properties": {
+					"refreshToken": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"AdminUserListItemDTO": {
+				"properties": {
+					"deletedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"isBanned": {
+						"type": "boolean"
+					},
+					"displayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"email": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"deletedAt",
+					"updatedAt",
+					"createdAt",
+					"isBanned",
+					"displayName",
+					"email",
+					"id"
+				],
+				"type": "object"
+			},
+			"AdminUserDTO": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/AdminUserListItemDTO"
+					},
+					{
+						"properties": {
+							"assignments": {
+								"items": {
+									"properties": {
+										"role": {
+											"properties": {
+												"name": {
+													"type": "string"
+												},
+												"key": {
+													"type": "string"
+												},
+												"id": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"name",
+												"key",
+												"id"
+											],
+											"type": "object"
+										}
+									},
+									"required": [
+										"role"
+									],
+									"type": "object"
+								},
+								"type": "array"
+							}
+						},
+						"required": [
+							"assignments"
+						],
+						"type": "object"
+					}
+				]
+			},
+			"PermissionDTO": {
+				"properties": {
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"key": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"updatedAt",
+					"createdAt",
+					"description",
+					"key",
+					"id"
+				],
+				"type": "object"
+			},
+			"RoleDTO": {
+				"properties": {
+					"permissions": {
+						"items": {
+							"properties": {
+								"permission": {
+									"$ref": "#/components/schemas/PermissionDTO"
+								}
+							},
+							"required": [
+								"permission"
+							],
+							"type": "object"
+						},
+						"type": "array"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"isSystem": {
+						"type": "boolean"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"name": {
+						"type": "string"
+					},
+					"key": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"updatedAt",
+					"createdAt",
+					"isSystem",
+					"description",
+					"name",
+					"key",
+					"id"
+				],
+				"type": "object"
+			},
+			"RoleAssignmentDTO": {
+				"properties": {
+					"createdById": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"roleId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"createdById",
+					"createdAt",
+					"roleId",
+					"userId",
+					"id"
+				],
+				"type": "object"
+			},
+			"AssignRoleBodyDTO": {
+				"properties": {
+					"roleKey": {
+						"type": "string"
+					},
+					"roleId": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"AdminStationDTO": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/StationDTO"
+					},
+					{
+						"properties": {
+							"pendingPlaylist": {},
+							"owner": {
+								"properties": {
+									"displayName": {
+										"type": "string",
+										"nullable": true
+									},
+									"email": {
+										"type": "string"
+									},
+									"id": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"displayName",
+									"email",
+									"id"
+								],
+								"type": "object"
+							}
+						},
+						"type": "object"
+					}
+				]
+			},
+			"EngineEventStatusDTO": {
+				"type": "string",
+				"enum": [
+					"received",
+					"processed",
+					"failed"
+				]
+			},
+			"EngineEventDTO": {
+				"properties": {
+					"processedAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"occurredAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"errorMessage": {
+						"type": "string",
+						"nullable": true
+					},
+					"status": {
+						"$ref": "#/components/schemas/EngineEventStatusDTO"
+					},
+					"payload": {},
+					"correlationId": {
+						"type": "string",
+						"nullable": true
+					},
+					"sequence": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"instanceId": {
+						"type": "string",
+						"nullable": true
+					},
+					"engineStationId": {
+						"type": "string",
+						"nullable": true
+					},
+					"stationId": {
+						"type": "string",
+						"nullable": true
+					},
+					"type": {
+						"type": "string"
+					},
+					"eventId": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"processedAt",
+					"createdAt",
+					"occurredAt",
+					"errorMessage",
+					"status",
+					"correlationId",
+					"sequence",
+					"instanceId",
+					"engineStationId",
+					"stationId",
+					"type",
+					"eventId",
+					"id"
+				],
+				"type": "object"
+			},
+			"AdminEngineEventDTO": {
+				"$ref": "#/components/schemas/EngineEventDTO"
+			}
+		},
+		"securitySchemes": {
+			"cookieAuth": {
+				"type": "apiKey",
+				"in": "cookie",
+				"name": "accessToken",
+				"description": "JWT access token stored in the accessToken httpOnly cookie. In non-production environments Authorization: Bearer is accepted as a developer fallback."
+			},
+			"optionalCookieAuth": {
+				"type": "apiKey",
+				"in": "cookie",
+				"name": "accessToken",
+				"description": "Optional JWT access token. Missing or invalid token is treated as guest access unless a permission scope is required."
+			}
+		}
+	},
+	"info": {
+		"title": "Oncast Control Plane API",
+		"version": "0.1.0",
+		"description": "Backend API for Oncast online-radio control plane: auth, RBAC, stations, playlists, schedules, announcements, radio-engine events and frontend runtime endpoints.",
+		"contact": {}
+	},
+	"paths": {
+		"/users/me": {
+			"get": {
+				"operationId": "UsersController_getMe",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSelfDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "GET /users/me\nauth required",
+				"tags": [
+					"Users"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"auth.load_permissions"
+						]
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/users/{id}": {
+			"get": {
+				"operationId": "UsersController_getUserPublic",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserPublicDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "GET /users/:id\npublic profile, viewer-aware",
+				"tags": [
+					"Users"
+				],
+				"security": [
+					{
+						"optionalCookieAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/public/stations/{slug}": {
+			"get": {
+				"operationId": "RadioController_getPublicStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PublicStationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Public station card by slug. Suitable for landing/player pages.",
+				"tags": [
+					"Radio"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "slug",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/public/stations/{slug}/runtime": {
+			"get": {
+				"operationId": "RadioController_getPublicStationRuntime",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationRuntimeDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Public runtime snapshot with current track, stream URL and queue hints.",
+				"tags": [
+					"Radio"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "slug",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/public/stations/{slug}/current-track": {
+			"get": {
+				"operationId": "RadioController_getPublicCurrentTrack",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/CurrentTrackDTO"
+										}
+									],
+									"nullable": true
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Public now-playing endpoint for frontend players and widgets.",
+				"tags": [
+					"Radio"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "slug",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations": {
+			"get": {
+				"operationId": "RadioController_listStations",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/StationDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List own stations.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read"
+						]
+					}
+				],
+				"parameters": []
+			},
+			"post": {
+				"operationId": "RadioController_createStation",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create a station and derive its stream mount/URL.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.create"
+						]
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateStationBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{id}": {
+			"get": {
+				"operationId": "RadioController_getStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get one own station without loading the whole station list.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"patch": {
+				"operationId": "RadioController_updateStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Update own station metadata and runtime settings.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.update"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateStationBodyDTO"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "RadioController_deleteStation",
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Soft-delete own station and stop/delete it in engine.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.delete"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/dashboard": {
+			"get": {
+				"operationId": "RadioController_getStationDashboard",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationDashboardDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Frontend aggregate: station, runtime, schedule and counters in one request.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read",
+							"runtime.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/runtime": {
+			"get": {
+				"operationId": "RadioController_getStationRuntime",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationRuntimeDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Runtime state for station owner. Uses Redis engine events first, DB snapshot as fallback.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read",
+							"runtime.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/current-track": {
+			"get": {
+				"operationId": "RadioController_getCurrentTrack",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/CurrentTrackDTO"
+										}
+									],
+									"nullable": true
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Current track for station owner. Uses latest Redis engine events first.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read",
+							"runtime.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/start": {
+			"post": {
+				"operationId": "RadioController_startStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Start station playback in radio-engine.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.playback"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/stop": {
+			"post": {
+				"operationId": "RadioController_stopStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Stop station playback in radio-engine.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.playback"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/skip": {
+			"post": {
+				"operationId": "RadioController_skipStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Skip the current track.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.playback"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{id}/active-playlist": {
+			"post": {
+				"operationId": "RadioController_setActivePlaylist",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Set active playlist. Immediate switch triggers engine skip.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.update",
+							"playlists.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SetActivePlaylistBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{id}/schedule/daily": {
+			"get": {
+				"operationId": "RadioController_getDailySchedule",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/DailyScheduleSlotDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Read daily playlist schedule.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"put": {
+				"operationId": "RadioController_setDailySchedule",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/DailyScheduleSlotDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Replace daily playlist schedule.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"schedules.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PutDailyScheduleBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{id}/playlists": {
+			"get": {
+				"operationId": "RadioController_listPlaylists",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/PlaylistDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List playlists of own station.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"playlists.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "RadioController_createPlaylist",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlaylistDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create playlist for own station.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"playlists.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreatePlaylistBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/playlists/{id}": {
+			"patch": {
+				"operationId": "RadioController_updatePlaylist",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlaylistDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Update playlist metadata.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"playlists.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdatePlaylistBodyDTO"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "RadioController_deletePlaylist",
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Soft-delete playlist.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"playlists.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/playlists/{id}/items/upload": {
+			"post": {
+				"operationId": "RadioController_uploadPlaylistItem",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlaylistItemDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Upload audio file to playlist. Multipart field name: file.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"playlists.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"file": {
+										"type": "string",
+										"format": "binary"
+									},
+									"title": {
+										"type": "string"
+									},
+									"artist": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"file"
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"/playlists/{id}/items/reorder": {
+			"patch": {
+				"operationId": "RadioController_reorderPlaylistItems",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Reorder all playlist items. Body must contain every item id.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"playlists.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ReorderPlaylistItemsBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{id}/announcements/audio": {
+			"post": {
+				"operationId": "RadioController_createAudioAnnouncement",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AnnouncementJobDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Upload pre-recorded announcement and enqueue it for station. Multipart field name: file.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"announcements.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"file": {
+										"type": "string",
+										"format": "binary"
+									},
+									"title": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"file"
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{id}/announcements/tts": {
+			"post": {
+				"operationId": "RadioController_createTtsAnnouncement",
+				"responses": {
+					"202": {
+						"description": "Accepted",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AnnouncementJobDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create TTS announcement job. Returns queued/generating job.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"announcements.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateTtsAnnouncementBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/announcements/{id}": {
+			"get": {
+				"operationId": "RadioController_getAnnouncementJob",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AnnouncementJobDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Read announcement job status.",
+				"tags": [
+					"Radio"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"announcements.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{stationId}/queue": {
+			"get": {
+				"operationId": "QueueController_getQueue",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/QueueDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Read the editable source queue: ordered items of the active playlist.",
+				"tags": [
+					"Queue"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"queue.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "stationId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{stationId}/queue/reorder": {
+			"patch": {
+				"operationId": "QueueController_reorderQueue",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/QueueDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Reorder the active playlist queue. Body must contain every queue item id exactly once.",
+				"tags": [
+					"Queue"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"queue.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "stationId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ReorderPlaylistItemsBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{stationId}/queue/next": {
+			"post": {
+				"operationId": "QueueController_addNext",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlaylistItemDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Add a library track as the next item. If it is already in the active playlist, it is moved there.",
+				"tags": [
+					"Queue"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"queue.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "stationId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AddTrackNextBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stations/{stationId}/queue/shuffle": {
+			"post": {
+				"operationId": "QueueController_shuffleQueue",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ShuffleQueueResultDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Shuffle the active playlist queue and switch station playback mode to shuffle with a fresh random seed.",
+				"tags": [
+					"Queue"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"queue.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "stationId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/stations/{stationId}/queue/items/{itemId}": {
+			"delete": {
+				"operationId": "QueueController_removeItem",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Remove one item from the active playlist queue.",
+				"tags": [
+					"Queue"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"queue.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "stationId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "itemId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/library/tracks": {
+			"get": {
+				"operationId": "LibraryController_listTracks",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LibraryTrackListDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List every uploaded audio item available to the current user across their stations/playlists.",
+				"tags": [
+					"Library"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"library.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "stationId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "playlistId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "q",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/library/tracks/{id}": {
+			"get": {
+				"operationId": "LibraryController_getTrack",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LibraryTrackDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Read one uploaded track/library item with station and playlist context.",
+				"tags": [
+					"Library"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"library.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"patch": {
+				"operationId": "LibraryController_updateTrack",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LibraryTrackDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Update track metadata shown in the queue/player.",
+				"tags": [
+					"Library"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"library.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateTrackBodyDTO"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "LibraryController_deleteTrack",
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Remove a track item from its playlist and refill the engine queue if needed.",
+				"tags": [
+					"Library"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"library.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/health": {
+			"get": {
+				"operationId": "HealthController_getHealth",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "GET /health\npublic health info",
+				"tags": [
+					"Health"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/db/ping": {
+			"get": {
+				"operationId": "HealthController_dbPing",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "GET /db/ping\nchecks DB connectivity",
+				"tags": [
+					"Health"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/storage/ping": {
+			"get": {
+				"operationId": "HealthController_storagePing",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StoragePingDTO"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "GET /storage/ping\nchecks MinIO bucket availability",
+				"tags": [
+					"Health"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/redis/ping": {
+			"get": {
+				"operationId": "HealthController_redisPing",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "GET /redis/ping\nchecks Redis connectivity",
+				"tags": [
+					"Health"
+				],
+				"security": [],
+				"parameters": []
+			}
+		},
+		"/auth/register": {
+			"post": {
+				"operationId": "AuthController_register",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AuthResponseDTO"
+								},
+								"examples": {
+									"Example 1": {
+										"value": {
+											"user": {
+												"id": "uuid",
+												"email": "user@example.local",
+												"displayName": "User",
+												"createdAt": "2026-07-03T00:00:00.000Z",
+												"updatedAt": "2026-07-03T00:00:00.000Z",
+												"isBanned": false,
+												"roles": [
+													"user"
+												],
+												"permissions": [
+													"stations.read"
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Register a user, set auth cookies, and optionally return tokens in body for non-browser clients.",
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tokens",
+						"required": false,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"body"
+							]
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RegisterBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/login": {
+			"post": {
+				"operationId": "AuthController_login",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AuthResponseDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Invalid credentials",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								},
+								"examples": {
+									"Example 1": {
+										"value": {
+											"error": {
+												"code": "INVALID_CREDENTIALS",
+												"message": "Invalid email or password"
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"description": "Login, set auth cookies, and optionally return tokens in body for mobile/bearer clients.",
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tokens",
+						"required": false,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"body"
+							]
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LoginBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/refresh": {
+			"post": {
+				"operationId": "AuthController_refresh",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/OkDTO"
+										},
+										{
+											"properties": {
+												"refreshToken": {
+													"type": "string"
+												},
+												"accessToken": {
+													"type": "string"
+												}
+											},
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Rotate refresh token. Token can come from httpOnly cookie or request body.",
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "tokens",
+						"required": false,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"body"
+							]
+						}
+					}
+				],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RefreshBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/logout": {
+			"post": {
+				"operationId": "AuthController_logout",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Revoke current tokens and clear auth cookies.",
+				"tags": [
+					"Auth"
+				],
+				"security": [
+					{
+						"cookieAuth": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": false,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogoutBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/admin/users": {
+			"get": {
+				"operationId": "AdminController_listUsers",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/AdminUserListItemDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List users for admin panel.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"users.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "includeDeleted",
+						"required": false,
+						"schema": {
+							"type": "boolean"
+						}
+					}
+				]
+			}
+		},
+		"/admin/users/{id}": {
+			"get": {
+				"operationId": "AdminController_getUser",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminUserDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get user details with assigned roles.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"users.read"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"delete": {
+				"operationId": "AdminController_deleteUser",
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Soft-delete a user.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"users.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/users/{id}/ban": {
+			"post": {
+				"operationId": "AdminController_banUser",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminUserListItemDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Ban a user.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"users.ban"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/users/{id}/unban": {
+			"post": {
+				"operationId": "AdminController_unbanUser",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminUserListItemDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Unban a user.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"users.ban"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/users/{id}/restore": {
+			"post": {
+				"operationId": "AdminController_restoreUser",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminUserListItemDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Restore a soft-deleted user.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"users.manage"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/roles": {
+			"get": {
+				"operationId": "AdminController_listRoles",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/RoleDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List roles with permissions.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"roles.read"
+						]
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/admin/permissions": {
+			"get": {
+				"operationId": "AdminController_listPermissions",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/PermissionDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List available permissions.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"permissions.read"
+						]
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/admin/users/{id}/roles": {
+			"post": {
+				"operationId": "AdminController_assignRole",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RoleAssignmentDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Assign role to user by roleId or roleKey.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"roles.assign"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AssignRoleBodyDTO"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/admin/users/{id}/roles/{roleId}": {
+			"delete": {
+				"operationId": "AdminController_removeRole",
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Remove role assignment from user.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"roles.assign"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "roleId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/stations": {
+			"get": {
+				"operationId": "AdminController_listStations",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/AdminStationDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List stations across all users.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "ownerId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "includeDeleted",
+						"required": false,
+						"schema": {
+							"type": "boolean"
+						}
+					}
+				]
+			}
+		},
+		"/admin/stations/{id}": {
+			"get": {
+				"operationId": "AdminController_getStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminStationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get station by id across all users.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.read_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"patch": {
+				"operationId": "AdminController_updateStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminStationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Update any station.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.manage_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateStationBodyDTO"
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"operationId": "AdminController_deleteStation",
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Soft-delete any station and remove it from engine.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.manage_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/stations/{id}/start": {
+			"post": {
+				"operationId": "AdminController_startStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AdminStationDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Start any station.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.manage_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/stations/{id}/stop": {
+			"post": {
+				"operationId": "AdminController_stopStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Stop any station.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.manage_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/stations/{id}/skip": {
+			"post": {
+				"operationId": "AdminController_skipStation",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OkDTO"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "Skip current track on any station.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"stations.manage_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/admin/engine-events": {
+			"get": {
+				"operationId": "AdminController_listEngineEvents",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/AdminEngineEventDTO"
+									},
+									"type": "array"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Validation error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelopeDTO"
+								}
+							}
+						}
+					}
+				},
+				"description": "List radio-engine events persisted from Redis stream.",
+				"tags": [
+					"Admin"
+				],
+				"security": [
+					{
+						"cookieAuth": [
+							"engine_events.read_all"
+						]
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "limit",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "offset",
+						"required": false,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "stationId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "type",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "status",
+						"required": false,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"received",
+								"processed",
+								"failed"
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/"
+		}
+	],
+	"tags": [
+		{
+			"name": "Auth",
+			"description": "Registration, login, refresh and logout with httpOnly cookies and optional bearer tokens for non-browser clients."
+		},
+		{
+			"name": "Users",
+			"description": "Current user and public user profile endpoints."
+		},
+		{
+			"name": "Radio",
+			"description": "Station, playlist, schedule, announcement and now-playing endpoints used by the frontend/player."
+		},
+		{
+			"name": "Library",
+			"description": "Uploaded track library endpoints for frontend media browsers and track metadata management."
+		},
+		{
+			"name": "Queue",
+			"description": "Editable active playlist queue endpoints: read, reorder, remove, add next and shuffle."
+		},
+		{
+			"name": "Admin",
+			"description": "Administrative endpoints protected by RBAC permissions."
+		},
+		{
+			"name": "Health",
+			"description": "Health checks for API, PostgreSQL, Redis and object storage."
+		}
+	]
+}

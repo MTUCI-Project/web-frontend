@@ -1,0 +1,38 @@
+.error {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid rgba(255, 111, 111, 0.32);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  background: rgba(255, 111, 111, 0.08);
+
+  svg {
+    width: 22px;
+    height: 22px;
+    color: var(--danger);
+  }
+
+  strong,
+  small {
+    display: block;
+  }
+
+  p {
+    margin: 4px 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  small {
+    color: var(--muted-2);
+  }
+}
+
+@media (max-width: 640px) {
+  .error {
+    grid-template-columns: 1fr;
+  }
+}
